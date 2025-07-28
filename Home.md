@@ -4,7 +4,7 @@ mCORE (Mail Carrier Operational Resource & Encyclopedia) is a modern, streamline
 Quick Links
 [Features](https://github.com/mailman-sam/mcore/wiki/Features): Discover all the features mCORE has to offer.
 
-[Usage Guide]https://github.com/mailman-sam/mcore/wiki/Usage-Guide): Learn how to use the application effectively.
+[Usage Guide](https://github.com/mailman-sam/mcore/wiki/Usage-Guide): Learn how to use the application effectively.
 
 [Getting Started](https://github.com/mailman-sam/mcore/wiki/Getting-Started): Set up the project for development or deployment.
 
