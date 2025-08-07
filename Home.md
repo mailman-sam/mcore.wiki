@@ -1,62 +1,172 @@
-mCORE Features
-mCORE is a modern web application designed to be a functional and user-friendly resource for mail carriers. Below is an outline of its key features.
+# Welcome to the mCORE Wiki!
 
-General Features
-Responsive Design: Optimized for seamless use across desktop, Android, and Apple mobile devices.
+This wiki provides comprehensive documentation for the mCORE application. Whether you're a user, developer, or contributor, you'll find the information you need to get the most out of this project.
 
-Theme Toggle: Instantly switch between light and dark modes for optimal viewing comfort.
+---
 
-PWA (Progressive Web App): Installable on mobile and desktop devices for an app-like experience and robust offline access.
+## Home
 
-Offline Functionality: The application is designed to work seamlessly offline, allowing access to cached content and functionality even without an internet connection.
+mCORE (Mail Carrier Operational Resource & Encyclopedia) is a minimalist, streamlined, and modern web application designed to be a functional and user-friendly resource for mail carriers. Built by a mail carrier, for all mail carriers, it provides essential tools and information to help manage schedules, understand pay periods, and quickly reference postal acronyms and resources.
 
-Persistent UI Selections: The application remembers your last-used settings on the calendar page, including your selected carrier color and event filters, providing a consistent experience every time you visit.
+This application is completely free, open-source, and committed to user privacy: it collects no user data, serves no ads, and has no affiliation with USPS or any union.
 
-UI Enhancements: Includes a "Scroll to Top" button for easy navigation and enhanced visual feedback on interactive elements.
+### Wiki Navigation
 
-Privacy Focused: The application collects no user data, serves no ads, and is completely free and open-source.
+* [Features](#features)
+* [Getting Started](#getting-started)
+* [Usage Guide](#usage-guide)
+* [Technical Overview](#technical-overview)
+* [Contributing](#contributing)
 
-Main Application Pages
-Calendar
-The Calendar page is the core of the application, providing detailed scheduling information.
+---
 
-Year Navigation: Easily navigate between years or jump directly to the current year and day.
+## Features
 
-Dynamic Month Generation: All 12 months for the selected year are generated dynamically.
+mCORE is packed with features designed to make a mail carrier's job a little easier. Here’s a detailed look at what the application can do.
 
-Event Highlighting: The calendar displays icons for:
+### Core Features
 
-Federal Holidays (observed dates are correctly calculated)
+* **Live USPS Time Clock:** A sleek, live-updating display in the header shows the current date, standard 24-hour time (with seconds), and the special USPS 24-hour decimal time, all based on the user's local timezone.
+* **Dynamic Calendar:** A fully interactive calendar that displays carrier-specific schedules, holidays, and other important events.
+* **Rotating Schedules:** Highlights non-service days for all six carrier color codes (Black, Yellow, Blue, Green, Brown, Red).
+* **Event Highlighting:** Automatically displays Federal Holidays, seasonal changes (equinoxes and solstices), Daylight Saving Time changes, and paydays.
+* **Event Filtering:** A responsive control panel allows you to toggle the visibility of different event types to customize your view.
+* **Pay Period Tracker:** A continuous, scrollable table of pay periods with start dates, end dates, and pay dates clearly marked. The current pay period is always highlighted for quick reference.
+* **Acronyms Database:** A searchable and sortable reference for common USPS acronyms, endorsements, and forms.
+* **Resource Hub:** A curated list of safe, direct links to official websites for contracts, CCA resources, retirement information, and more.
 
-Seasonal Events (Equinoxes and Solstices)
+### Technical & UI Features
 
-Daylight Saving Time Changes
+* **Responsive Design:** The interface is optimized for a seamless experience on desktops, tablets, and mobile devices.
+* **Light & Dark Modes:** Switch between themes for comfortable viewing in any lighting condition.
+* **Progressive Web App (PWA):** Installable on your device for an app-like experience and easy access from your home screen.
+* **Offline Functionality:** Thanks to a service worker, the app works reliably even without an internet connection.
+* **"Scroll to Top" Button:** A convenient button appears when you scroll down the page, allowing you to quickly return to the top.
+* **Privacy Focused:** The application collects no user data, serves no ads, and is completely free and open-source.
 
-Paydays
+---
 
-Consolidated Display Options: A streamlined accordion menu organizes all display settings in one place:
+## Getting Started
 
-Carrier Color Schedule: Users can select their specific color schedule (Black, Yellow, Blue, Green, Brown, Red, or All) to see their rotating non-service days highlighted on the calendar. This selection is saved for future visits.
+This guide will walk you through setting up the mCORE project for local development or deploying it to GitHub Pages.
 
-Filterable Event Display: A responsive control panel allows users to toggle the visibility for holidays, seasons, solstices, DST, and paydays. These preferences are also saved.
+### Local Development
 
-T6 Carrier Technician Scheduling: A dedicated section allows T6 carriers to input their 5-route string. The calendar then automatically populates with the correct route number for each workday based on the USPS 6-week rotating schedule. The entered routes are saved locally on the user's device.
+To run the project on your local machine, you'll need a simple web server. Using a server is necessary for the application's features, like fetching JSON data, to work correctly.
 
-Pay Periods
-Continuous Pay Period Table: Displays a clear, scrollable table of all pay periods for a given year.
+1.  **Clone the Repository:**
+    ```bash
+    git clone [https://github.com/mailman-sam/mcore.git](https://github.com/mailman-sam/mcore.git)
+    ```
+2.  **Set Up a Local Server:**
+    * **Using Python:** If you have Python installed, navigate to the `mcore` directory in your terminal and run:
+        ```bash
+        # For Python 3
+        python -m http.server
+        ```
+    * **Using Node.js:** If you have Node.js, you can install a simple server package:
+        ```bash
+        npm install -g serve
+        serve .
+        ```
+    * **Using Apache:** Place the `mcore` folder in your Apache server's document root (e.g., `/var/www/html/`).
+3.  **Access the Application:** Open your browser and navigate to the local address provided by your server (e.g., `http://localhost:8000` or `http://localhost/mcore/`).
 
-Detailed Information: Includes the pay period number, start date, end date, and the official pay date.
+### GitHub Pages Deployment
 
-Current Period Highlight: The current pay period is always highlighted for quick reference.
+The project is ready for deployment to GitHub Pages.
 
-Easy Navigation: Users can easily navigate to previous or next years, or jump to the current year.
+1.  **Push to GitHub:** Make sure your project is pushed to a public GitHub repository.
+2.  **Configure GitHub Pages:**
+    * In your repository, go to **Settings > Pages**.
+    * Under "Build and deployment," set the "Source" to **Deploy from a branch**.
+    * Select your primary branch (e.g., `main`) and the `/ (root)` folder.
+    * Click **Save**.
+3.  **Your site will be live** at `https://your-username.github.io/your-repository-name/` within a few minutes.
 
-Acronyms
-Comprehensive List: A searchable and sortable table of common USPS acronyms and their meanings.
+---
 
-Live Search: A search bar allows users to instantly filter the list by either the acronym or its meaning.
+## Usage Guide
 
-Sorting: Users can sort the acronyms alphabetically in ascending or descending order.
+mCORE is designed to be intuitive and easy to use. Here’s how to get the most out of its features.
 
-Resources
-Centralized Links: Provides a curated list of direct, safe links to official and useful websites for mail carriers, covering topics like contract information, CCA resources, retirement planning, and more.
+### Navigation
+
+* **Main Menu:** Use the links in the header to switch between the Calendar, Resources, Acronyms, and Pay pages.
+* **Theme Toggle:** Click the sun/moon icon in the top-left corner to switch between light and dark modes.
+
+### Calendar Page
+
+* **Year Navigation:** Use the "Previous", "Next", and "Current Year" buttons to navigate through the years. Click "Today" to jump to the current month and highlight the current day.
+* **Carrier Schedules:** Select a color from the carrier selection bar to see the corresponding rotating non-service days.
+* **Event Filters:** Use the text buttons (All, None, Holidays, etc.) to show or hide different types of event icons on the calendar. Your preferences are saved automatically.
+* **Day Details:** Click on any day with an icon to open a pop-up with detailed information about the events on that day.
+
+### Pay Periods Page
+
+The current pay period is always highlighted. Use the navigation buttons at the top to browse through different years.
+
+### Acronyms Page
+
+* **Search:** Use the search bar to filter the list by acronym or meaning.
+* **Sort:** Click the "Sort A-Z" or "Sort Z-A" buttons to reorder the table.
+
+### Installing the App
+
+If your browser supports Progressive Web Apps (PWAs), an "Install App" button will appear in the header. Click it to add mCORE to your home screen for easy access.
+
+---
+
+## Technical Overview
+
+This document provides a technical overview of the mCORE application, including its file structure and the role of each technology.
+
+### File Structure
+
+The project is organized into a clear and logical structure:
+
+* `index.html`: The single-page entry point for the application.
+* `css/style.css`: Contains all the custom styles, including responsive design and theming.
+* `js/app.js`: The core of the application. This file handles routing, dynamic content generation, event handling, and all other client-side logic.
+* `data/`: This directory holds all the application's data in JSON format, making it easy to update and maintain.
+    * `events.json`: Contains data for holidays, seasons, and other calendar events.
+    * `acronyms.json`: The list of USPS acronyms.
+    * `resources.json`: The list of external resource links.
+    * `user-control.json`: The default settings for the calendar event filters.
+* `service-worker.js`: Implements the caching strategy for offline functionality.
+* `manifest.json`: The web app manifest that enables PWA features.
+
+### Core Technologies
+
+* **HTML5, CSS3, JavaScript (ES6+):** The application is built with modern web standards, without relying on any external frameworks or libraries.
+* **JSON:** Used as a simple and lightweight format for storing all application data.
+* **Service Worker:** The service worker uses a cache-first strategy to ensure the application is always available offline and loads quickly.
+
+---
+
+## Contributing
+
+Contributions are welcome and appreciated! Whether you're fixing a bug, adding a new feature, or improving the documentation, your help makes mCORE better for everyone.
+
+### How to Contribute
+
+1.  **Fork the Repository:** Start by forking the main repository to your own GitHub account.
+2.  **Create a New Branch:** For each new feature or bug fix, create a new branch in your fork:
+    ```bash
+    git checkout -b your-feature-name
+    ```
+3.  **Make Your Changes:** Make your changes to the code, and be sure to test them thoroughly.
+4.  **Submit a Pull Request:** Once you're happy with your changes, push your branch to your fork and open a pull request to the main repository. Please provide a clear description of the changes you've made.
+
+### Reporting Bugs
+
+If you find a bug, please open an issue in the repository's "Issues" tab. Be sure to include:
+
+* A clear and descriptive title.
+* Steps to reproduce the bug.
+* What you expected to happen and what actually happened.
+* Screenshots, if helpful.
+
+### Suggesting Features
+
+Have an idea for a new feature? Open an issue and describe your suggestion. We'd love to hear it!
