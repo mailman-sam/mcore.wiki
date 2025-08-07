@@ -12,11 +12,11 @@ This application is completely free, open-source, and committed to user privacy:
 
 ### Wiki Navigation
 
-* [Features](#features)
-* [Getting Started](#getting-started)
-* [Usage Guide](#usage-guide)
-* [Technical Overview](#technical-overview)
-* [Contributing](#contributing)
+* [Features](https://github.com/mailman-sam/mcore/wiki/Features)
+* [Getting Started](https://github.com/mailman-sam/mcore/wiki/Getting-Started)
+* [Usage Guide](https://github.com/mailman-sam/mcore/wiki/Usage-Guide)
+* [Technical Overview](https://github.com/mailman-sam/mcore/wiki/Technical-Overview)
+* [Contributing](https://github.com/mailman-sam/mcore/wiki/Contributing)
 
 ---
 
@@ -26,14 +26,15 @@ mCORE is packed with features designed to make a mail carrier's job a little eas
 
 ### Core Features
 
-* **Live USPS Time Clock:** A sleek, live-updating display in the header shows the current date, standard 24-hour time (with seconds), and the special USPS 24-hour decimal time, all based on the user's local timezone.
+* **Live USPS Time Clock:** A sleek, live-updating display in the header shows the current date, standard 24-hour time (with seconds), and the special USPS time (24-hour with minutes in hundredths), all based on the user's local timezone.
 * **Dynamic Calendar:** A fully interactive calendar that displays carrier-specific schedules, holidays, and other important events.
 * **Rotating Schedules:** Highlights non-service days for all six carrier color codes (Black, Yellow, Blue, Green, Brown, Red).
-* **Event Highlighting:** Automatically displays Federal Holidays, seasonal changes (equinoxes and solstices), Daylight Saving Time changes, and paydays.
+* **Event Highlighting:** Automatically displays Federal Holidays, seasonal changes (equinoxes and solstices), Daylight Saving Time changes, paydays, and special events like the Stamp Out Hunger Food Drive.
 * **Event Filtering:** A responsive control panel allows you to toggle the visibility of different event types to customize your view.
+* **Time Conversion Table:** An internal, live-updating tool that displays a detailed breakdown of minutes to hundredths and ordinary time to 24-hour time. The current hour and minute are highlighted in real-time.
 * **Pay Period Tracker:** A continuous, scrollable table of pay periods with start dates, end dates, and pay dates clearly marked. The current pay period is always highlighted for quick reference.
 * **Acronyms Database:** A searchable and sortable reference for common USPS acronyms, endorsements, and forms.
-* **Resource Hub:** A curated list of safe, direct links to official websites for contracts, CCA resources, retirement information, and more.
+* **Resource Hub:** A curated list of safe, direct links to official websites and internal app tools.
 
 ### Technical & UI Features
 
@@ -110,6 +111,9 @@ The current pay period is always highlighted. Use the navigation buttons at the 
 
 * **Search:** Use the search bar to filter the list by acronym or meaning.
 * **Sort:** Click the "Sort A-Z" or "Sort Z-A" buttons to reorder the table.
+
+### Resources Page
+This page contains links to external websites and internal tools like the Time Conversion Table. External links will open in a new tab.
 
 ### Installing the App
 
