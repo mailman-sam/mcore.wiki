@@ -28,9 +28,12 @@ mCORE is packed with features designed to make a mail carrier's job a little eas
 
 * **Live USPS Time Clock:** A sleek, live-updating display in the header shows the current date, standard 24-hour time (with seconds), and the special USPS time (24-hour with minutes in hundredths), all based on the user's local timezone.
 * **Dynamic Calendar:** A fully interactive calendar that displays carrier-specific schedules, holidays, and other important events.
-* **Rotating Schedules:** Highlights non-service days for all six carrier color codes (Black, Yellow, Blue, Green, Brown, Red).
-* **Event Highlighting:** Automatically displays Federal Holidays, seasonal changes (equinoxes and solstices), Daylight Saving Time changes, paydays, and special events like the Stamp Out Hunger Food Drive.
-* **Event Filtering:** A responsive control panel allows you to toggle the visibility of different event types to customize your view.
+* **Customizable Rotating Schedules:**
+    * **Color Schedule:** Highlights non-service days for all six carrier color codes.
+    * **Letter Schedule:** Input a custom letter-based rotation (e.g., A, B, C) that appears directly on the calendar days, overriding the color schedule.
+    * **T6 Route Rotation:** Enter your 5-route T6 string, and the calendar will display which route is scheduled for each day.
+* **Advanced Color Customization:** Take control of the calendar's appearance by customizing the name, background color (using HSL sliders), and font color for each of the six carrier color codes. Your custom settings are saved locally.
+* **Event Highlighting & Filtering:** Automatically displays Federal Holidays, seasonal changes, Daylight Saving Time, paydays, and other events. A responsive control panel allows you to toggle the visibility of different event types and adjust the opacity of event background images.
 * **Time Conversion Table:** An internal, live-updating tool that displays a detailed breakdown of minutes to hundredths and ordinary time to 24-hour time. The current hour and minute are highlighted in real-time.
 * **Pay Period Tracker:** A continuous, scrollable table of pay periods with start dates, end dates, and pay dates clearly marked. The current pay period is always highlighted for quick reference.
 * **Acronyms Database:** A searchable and sortable reference for common USPS acronyms, endorsements, and forms.
@@ -98,9 +101,12 @@ mCORE is designed to be intuitive and easy to use. Here’s how to get the most 
 
 ### Calendar Page
 
-* **Year Navigation:** Use the "Previous", "Next", and "Current Year" buttons to navigate through the years. Click "Today" to jump to the current month and highlight the current day.
-* **Carrier Schedules:** Select a color from the carrier selection bar to see the corresponding rotating non-service days.
-* **Event Filters:** Use the text buttons (All, None, Holidays, etc.) to show or hide different types of event icons on the calendar. Your preferences are saved automatically.
+* **Year Navigation:** Use the "Previous," "Next," and "Current Year" buttons to navigate. Click "Today" to jump to the current month and highlight the current day.
+* **Display Options:** All customization features are located within the "Display Options" accordion menu, which contains several nested sections.
+    * **Color Schedule:** Select a color from the grid to see its rotating non-service days. To customize, open the "Customize" accordion, select a color button, and use the controls to change its name, color, and font.
+    * **Letter Schedule:** Enter your custom schedule in the input fields. This will automatically disable and override the color schedule.
+    * **T6 Route Rotation:** Enter your 5 T6 routes to see them displayed on the calendar.
+    * **Filter Events:** Use the buttons to show or hide different types of event icons. Your preferences are saved automatically.
 * **Day Details:** Click on any day with an icon to open a pop-up with detailed information about the events on that day.
 
 ### Pay Periods Page
@@ -132,11 +138,11 @@ The project is organized into a clear and logical structure:
 * `index.html`: The single-page entry point for the application.
 * `css/style.css`: Contains all the custom styles, including responsive design and theming.
 * `js/app.js`: The core of the application. This file handles routing, dynamic content generation, event handling, and all other client-side logic.
-* `data/`: This directory holds all the application's data in JSON format, making it easy to update and maintain.
+* `data/`: This directory holds all the application's data in JSON format.
     * `events.json`: Contains data for holidays, seasons, and other calendar events.
     * `acronyms.json`: The list of USPS acronyms.
     * `resources.json`: The list of external resource links.
-    * `user-control.json`: The default settings for the calendar event filters.
+    * `app-config.json`: Contains versioning and other application-level configuration.
 * `service-worker.js`: Implements the caching strategy for offline functionality.
 * `manifest.json`: The web app manifest that enables PWA features.
 
@@ -145,6 +151,7 @@ The project is organized into a clear and logical structure:
 * **HTML5, CSS3, JavaScript (ES6+):** The application is built with modern web standards, without relying on any external frameworks or libraries.
 * **JSON:** Used as a simple and lightweight format for storing all application data.
 * **Service Worker:** The service worker uses a cache-first strategy to ensure the application is always available offline and loads quickly.
+* **Local Storage:** User preferences for the theme, carrier selections, event filters, custom colors, T6 routes, and letter schedules are saved in the browser's local storage for a persistent experience.
 
 ---
 
