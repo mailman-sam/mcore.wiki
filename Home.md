@@ -1,189 +1,99 @@
-# Welcome to the mCORE Wiki!
+# Welcome to the mCORE Wiki
 
-This wiki provides comprehensive documentation for the mCORE application. Whether you're a user, developer, or contributor, you'll find the information you need to get the most out of this project.
+**mCORE** (Mail Carrier Operational Resource & Encyclopedia) is a free, privacy-focused, and open-source web application designed specifically for USPS mail carriers. It provides a centralized hub for schedules, pay periods, operational guides, and quick-reference tools.
 
----
-
-### Wiki Navigation
-
-* [Home](#home)
-* [Features](#features)
-* [Getting Started](#getting-started)
-* [Usage Guide](#usage-guide)
-* [Technical Overview](#technical-overview)
-* [Contributing](#contributing)
+This wiki serves as the complete user manual and technical guide for the application.
 
 ---
 
-## Home
-
-mCORE (Mail Carrier Operational Resource & Encyclopedia) is a minimalist, streamlined, and modern web application designed to be a functional and user-friendly resource for mail carriers. Built by a mail carrier, for all mail carriers, it provides essential tools and information to help manage schedules, understand pay periods, and quickly reference postal acronyms and resources.
-
-This application is completely free, open-source, and committed to user privacy: it collects no user data, serves no ads, and has no affiliation with USPS or any union.
-
----
-
-## Features
-
-mCORE is packed with features designed to make a mail carrier's job a little easier. Here’s a detailed look at what the application can do.
-
-### Core Features
-
-* **Live USPS Time Clock:** A sleek, live-updating display in the header shows the current date, standard 24-hour time (with seconds), and the special USPS time (24-hour with minutes in hundredths), all based on the user's local timezone.
-* **Dynamic Calendar:** A fully interactive calendar that displays carrier-specific schedules, holidays, and other important events.
-* **Customizable Rotating Schedules:**
-    * **Color Schedule:** Highlights non-service days for all six carrier color codes.
-    * **Letter Schedule:** Input a custom letter-based rotation (e.g., A, B, C) that appears directly on the calendar days, overriding the color schedule.
-    * **T6 Route Rotation:** Enter your 5-route T6 string, and the calendar will display which route is scheduled for each day.
-* **Advanced Color Customization:** Take control of the calendar's appearance by customizing the name, background color (using HSL sliders), and font color for each of the six carrier color codes. Your custom settings are saved locally.
-* **Event Highlighting & Filtering:** Automatically displays Federal Holidays, seasonal changes, Daylight Saving Time, paydays, and other events. A responsive control panel allows you to toggle the visibility of different event types and adjust the opacity of event background images.
-* **Time Conversion Table:** An internal, live-updating tool that displays a detailed breakdown of minutes to hundredths and ordinary time to 24-hour time. The current hour and minute are highlighted in real-time.
-* **Mail Management Guide:** An internal tool that provides essential information for carriers on key services such as Change of Address, Hold Mail, Informed Delivery, and common carrier forms.
-* **Pay Period Tracker:** A continuous, scrollable table of pay periods with start dates, end dates, and pay dates clearly marked. The current pay period is always highlighted for quick reference.
-* **Acronyms Database:** A searchable and sortable reference for common USPS acronyms, endorsements, and forms.
-* **Resource Hub:** A curated list of safe, direct links to official websites and internal app tools.
-
-### Technical & UI Features
-
-* **Responsive Design:** The interface is optimized for a seamless experience on desktops, tablets, and mobile devices.
-* **Light & Dark Modes:** Switch between themes for comfortable viewing in any lighting condition.
-* **Progressive Web App (PWA):** Installable on your device for an app-like experience and easy access from your home screen.
-* **Offline Functionality:** Thanks to a service worker, the app works reliably even without an internet connection.
-* **"Scroll to Top" Button:** A convenient button appears when you scroll down the page, allowing you to quickly return to the top.
-* **Privacy Focused:** The application collects no user data, serves no ads, and is completely free and open-source.
+## Table of Contents
+1. [Getting Started & Installation](#getting-started--installation)
+2. [The Dynamic Calendar](#the-dynamic-calendar)
+   - [Rotating Schedules (Color, Letter, T6)](#rotating-schedules)
+   - [NALC Pay Periods & Events (NEW)](#nalc-pay-periods--events)
+   - [Color Customization](#color-customization)
+3. [Carrier Tools & Guides](#carrier-tools--guides)
+   - [Time Conversion Table](#time-conversion-table)
+   - [Mail Management Guide](#mail-management-guide)
+   - [Pay Period Tracker](#pay-period-tracker)
+   - [Acronyms & Resources](#acronyms--resources)
+4. [Technical Details & Privacy](#technical-details--privacy)
 
 ---
 
-## Getting Started
+## Getting Started & Installation
 
-This guide will walk you through setting up the mCORE project for local development or deploying it to GitHub Pages.
+mCORE is a Progressive Web App (PWA). This means you can use it entirely in your web browser, or you can "install" it to your mobile device or desktop for an app-like experience that works completely offline.
 
-### Local Development
-
-To run the project on your local machine, you'll need a simple web server. Using a server is necessary for the application's features, like fetching JSON data, to work correctly.
-
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/mailman-sam/mcore.git](https://github.com/mailman-sam/mcore.git)
-    ```
-2.  **Set Up a Local Server:**
-    * **Using Python:** If you have Python installed, navigate to the `mcore` directory in your terminal and run:
-        ```bash
-        # For Python 3
-        python -m http.server
-        ```
-    * **Using Node.js:** If you have Node.js, you can install a simple server package:
-        ```bash
-        npm install -g serve
-        serve .
-        ```
-    * **Using Apache:** Place the `mcore` folder in your Apache server's document root (e.g., `/var/www/html/`).
-3.  **Access the Application:** Open your browser and navigate to the local address provided by your server (e.g., `http://localhost:8000` or `http://localhost/mcore/`).
-
-### GitHub Pages Deployment
-
-The project is ready for deployment to GitHub Pages.
-
-1.  **Push to GitHub:** Make sure your project is pushed to a public GitHub repository.
-2.  **Configure GitHub Pages:**
-    * In your repository, go to **Settings > Pages**.
-    * Under "Build and deployment," set the "Source" to **Deploy from a branch**.
-    * Select your primary branch (e.g., `main`) and the `/ (root)` folder.
-    * Click **Save**.
-3.  **Your site will be live** at `https://your-username.github.io/your-repository-name/` within a few minutes.
+**To install on a mobile device:**
+1. Open the [live demo](https://mailman-sam.github.io/mcore/) in your mobile browser (Safari on iOS, Chrome on Android).
+2. Look for the "⬇ Install App" button in the top navigation bar, OR use your browser's native menu to select **"Add to Home Screen"**.
+3. mCORE will now appear on your home screen and function offline without needing an internet connection.
 
 ---
 
-## Usage Guide
+## The Dynamic Calendar
 
-mCORE is designed to be intuitive and easy to use. Here’s how to get the most out of its features.
+The heart of mCORE is the dynamic calendar. It is fully interactive and customizable to match your specific station's rotation.
 
-### Navigation
+### Rotating Schedules
 
-* **Main Menu:** Use the links in the header to switch between the Calendar, Resources, Acronyms, and Pay pages.
-* **Theme Toggle:** Click the sun/moon icon in the top-left corner to switch between light and dark modes.
+Open the **Display Options** menu to configure how the calendar tracks your days off.
 
-### Calendar Page
+* **Color Schedule:** Standard 6-color rotation (Black, Yellow, Blue, Green, Brown, Red). Select your color to highlight your rotating non-service days automatically across all months and years.
+* **Letter Schedule:** If your station uses a letter-based rotation (e.g., A, B, C, D, E, F), expand the "Letter Schedule" section and input your letters. This will overlay the letters on the calendar days and override the standard color highlights.
+* **T6 Route Rotation:** Expand the "T6 Route Rotation" panel to input your 5-route string. The calendar automatically applies the official 42-day USPS cycle, placing the correct route number on the bottom-left of each day.
 
-* **Year Navigation:** Use the "Previous," "Next," and "Current Year" buttons to navigate. Click "Today" to jump to the current month and highlight the current day.
-* **Display Options:** All customization features are located within the "Display Options" accordion menu, which contains several nested sections.
-    * **Color Schedule:** Select a color from the grid to see its rotating non-service days. To customize, open the "Customize" accordion, select a color button, and use the controls to change its name, color, and font.
-    * **Letter Schedule:** Enter your custom schedule in the input fields. This will automatically disable and override the color schedule.
-    * **T6 Route Rotation:** Enter your 5 T6 routes to see them displayed on the calendar.
-    * **Filter Events:** Use the buttons to show or hide different types of event icons. Your preferences are saved automatically.
-* **Day Details:** Click on any day with an icon to open a pop-up with detailed information about the events on that day.
+### NALC Pay Periods & Events
+
+The calendar automatically tracks federal holidays, solstices, seasons, and Daylight Saving Time. Click on any day with an icon to open a pop-up with details about that event.
+
+**NEW in v1.01:** mCORE now includes native **NALC Pay Period Overlays**. 
+* **What it does:** Displays the official NALC pay period and week number (e.g., "5-1", "5-2") at the top-center of every Saturday. Paydays are marked with a green money stack icon.
+* **Why it's useful:** Provides exact "PP-Week" formatting required for union grievance documentation and leave scheduling. 
+* **How to toggle:** Open **Display Options > Filter Events** and toggle the "NALC" button. 
+
+### Color Customization
+
+Don't like the default shades of the carrier colors? Need higher contrast?
+1. Open **Display Options > Color Schedule > Customize**.
+2. Click the color button you want to change (e.g., Blue).
+3. Use the HSL sliders to adjust the exact hue, saturation, and lightness.
+4. Toggle the text color for the buttons and the calendar day numbers (Light/Dark) so the text remains readable on your custom background. Your NALC numbers and date numbers will adapt automatically.
+
+---
+
+## Carrier Tools & Guides
+
+Beyond the calendar, mCORE includes a suite of operational tools accessible from the main navigation menu.
+
+### Time Conversion Table
+Navigating USPS hundredths can be confusing. This tool provides a static conversion table for Minutes-to-Hundredths and Ordinary-to-24-Hour time.
+* **Live Tracking:** The table highlights the current hour and current minute in real-time, allowing you to glance at the screen and instantly see the correct hundredth conversion for the current moment.
 
 ### Mail Management Guide
-This guide is an internal tool providing essential information for a mail carrier's daily duties. It's organized into collapsible sections for easy navigation, including **Change of Address**, **Hold Mail**, **Informed Delivery**, and a list of common carrier forms.
+A quick-reference digital encyclopedia for daily carrier duties. It contains collapsible sections detailing the rules, durations, and official PS Forms for:
+* Change of Address (COA) / Forwarding
+* Hold Mail Service
+* Informed Delivery
+* Common Delivery, Administrative, and Safety Forms (e.g., 3996, 1767, 3849).
 
-### Pay Periods Page
+### Pay Period Tracker
+A continuous, scrollable table detailing the exact start date, end date, and pay date for every pay period. 
+* The system automatically highlights the **Current Pay Period** based on today's date.
+* Use the navigation arrows to view past or future years indefinitely.
 
-The current pay period is always highlighted. Use the navigation buttons at the top to browse through different years.
-
-### Acronyms Page
-
-* **Search:** Use the search bar to filter the list by acronym or meaning.
-* **Sort:** Click the "Sort A-Z" or "Sort Z-A" buttons to reorder the table.
-
-### Resources Page
-This page contains links to external websites and internal tools like the Time Conversion Table. External links will open in a new tab.
-
-### Installing the App
-
-If your browser supports Progressive Web Apps (PWAs), an "Install App" button will appear in the header. Click it to add mCORE to your home screen for easy access.
+### Acronyms & Resources
+* **Acronyms Database:** A highly searchable and sortable table of hundreds of postal acronyms, union terminology, and form numbers. 
+* **Resources:** A curated list of direct, safe links to official postal resources and union portals.
 
 ---
 
-## Technical Overview
+## Technical Details & Privacy
 
-This document provides a technical overview of the mCORE application, including its file structure and the role of each technology.
+mCORE is built on a philosophy of speed, simplicity, and absolute privacy.
 
-### File Structure
-
-The project is organized into a clear and logical structure:
-
-* `index.html`: The single-page entry point for the application.
-* `css/style.css`: Contains all the custom styles, including responsive design and theming.
-* `js/app.js`: The core of the application. This file handles routing, dynamic content generation, event handling, and all other client-side logic.
-* `data/`: This directory holds all the application's data in JSON format.
-    * `events.json`: Contains data for holidays, seasons, and other calendar events.
-    * `acronyms.json`: The list of USPS acronyms.
-    * `resources.json`: The list of external resource links.
-    * `app-config.json`: Contains versioning and other application-level configuration.
-* `service-worker.js`: Implements the caching strategy for offline functionality.
-* `manifest.json`: The web app manifest that enables PWA features.
-
-### Core Technologies
-
-* **HTML5, CSS3, JavaScript (ES6+):** The application is built with modern web standards, without relying on any external frameworks or libraries.
-* **JSON:** Used as a simple and lightweight format for storing all application data.
-* **Service Worker:** The service worker uses a cache-first strategy to ensure the application is always available offline and loads quickly.
-* **Local Storage:** User preferences for the theme, carrier selections, event filters, custom colors, T6 routes, and letter schedules are saved in the browser's local storage for a persistent experience.
-
----
-
-## Contributing
-
-Contributions are welcome and appreciated! Whether you're fixing a bug, adding a new feature, or improving the documentation, your help makes mCORE better for everyone.
-
-### How to Contribute
-
-1.  **Fork the Repository:** Start by forking the main repository to your own GitHub account.
-2.  **Create a New Branch:** For each new feature or bug fix, create a new branch in your fork:
-    ```bash
-    git checkout -b your-feature-name
-    ```
-3.  **Make Your Changes:** Make your changes to the code, and be sure to test them thoroughly.
-4.  **Submit a Pull Request:** Once you're happy with your changes, push your branch to your fork and open a pull request to the main repository. Please provide a clear description of the changes you've made.
-
-### Reporting Bugs
-
-If you find a bug, please open an issue in the repository's "Issues" tab. Be sure to include:
-* A clear and descriptive title.
-* Steps to reproduce the bug.
-* What you expected to happen and what actually happened.
-* Screenshots, if helpful.
-
-### Suggesting Features
-
-Have an idea for a new feature? Open an issue and describe your suggestion. We'd love to hear it!
+* **Zero Tracking:** The app contains no analytics, no cookies, no user tracking, and no advertisements.
+* **Local Storage:** All of your personal settings—including your route colors, T6 string, theme preferences, and toggle choices—are saved strictly in your device's local browser storage. No data is ever sent to a server.
+* **Service Worker Cache:** mCORE uses a cache-first service worker. Once the page is loaded once, all assets (images, CSS, JS, JSON data) are saved locally. This ensures the app opens instantly, even if you are out on a route with zero cell service.
+* **Tech Stack:** Pure HTML5, CSS3, and Vanilla JavaScript (ES6). No bloated frameworks.
