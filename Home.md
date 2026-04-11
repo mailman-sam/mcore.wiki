@@ -11,23 +11,25 @@ This wiki serves as the complete user manual and technical guide for the applica
 ## Table of Contents
 
 1. [Getting Started & Installation](#getting-started--installation)
-2. [The Dynamic Calendar](#the-dynamic-calendar)
+2. [The Resources Page — Your Tool Hub](#the-resources-page--your-tool-hub)
+3. [The Dynamic Calendar](#the-dynamic-calendar)
    - [Rotating Schedules (Color, Letter, T6)](#rotating-schedules)
    - [NALC Pay Periods & Events](#nalc-pay-periods--events)
    - [Color Customization](#color-customization)
-3. [Route Forward Manager](#route-forward-manager)
-   - [Dashboard](#dashboard)
+4. [Route Forward Manager](#route-forward-manager)
+   - [Dashboard — Expiring Soon Assurance](#dashboard--expiring-soon-assurance)
    - [Managing Forwards](#managing-forwards)
    - [Import, Export & Backup](#import-export--backup)
    - [AI-Powered OCR Import](#ai-powered-ocr-import)
-4. [Carrier Tools & Guides](#carrier-tools--guides)
+5. [Carrier Tools & Guides](#carrier-tools--guides)
    - [PS Form 3971 — Leave Request Tool](#ps-form-3971--leave-request-tool)
-   - [Time Conversion Table](#time-conversion-table)
+   - [PS Form 1260 — LIVE Time Conversion Table](#ps-form-1260--live-time-conversion-table)
    - [Mail Management Guide](#mail-management-guide)
    - [Pay Period Tracker](#pay-period-tracker)
-   - [Acronyms & Resources](#acronyms--resources)
-5. [Technical Details & Architecture](#technical-details--architecture)
-6. [Privacy & Data Storage](#privacy--data-storage)
+   - [Acronyms Database](#acronyms-database)
+6. [The Tool-Badge System](#the-tool-badge-system)
+7. [Technical Details & Architecture](#technical-details--architecture)
+8. [Privacy & Data Storage](#privacy--data-storage)
 
 ---
 
@@ -64,6 +66,38 @@ To run mCORE on your own machine for development or personal hosting:
    npx serve .
    ```
 3. Open `http://localhost:8000` (or whichever port your server uses).
+
+---
+
+## The Resources Page — Your Tool Hub
+
+The Resources page is the main hub for every tool mCORE ships with. It's organized in two layers so your built-in tools are never buried under external links.
+
+### mCORE Tools (featured)
+
+At the top of the Resources page, four **featured tool cards** sit in a responsive 2×2 grid (single column on mobile). Each card is a full-area link — tap anywhere on it to open the tool.
+
+| Card | What it does |
+|---|---|
+| **Route Forward Manager** | Track every forwarding sticker on your route. Never miss an expiration. |
+| **Mail Management Guide** | Quick reference for COA, Hold Mail, Informed Delivery, and common carrier forms. |
+| **PS Form 3971 — Leave Request** | Auto-calculates hours in USPS hundredths. Remembers your EIN, Pay Loc., and D/A code. |
+| **PS Form 1260 — LIVE Time Conversion Table** | The chart from the back of PS Form 1260 (Non-Electronic Clock Rings), made live — current hour and minute highlighted automatically. |
+
+The two **PS Form** tools are paired together on the bottom row of the grid so they read as a matched set.
+
+**Live attention badges.** If any mCORE tool has items that need your attention (e.g., forwarding stickers expiring within 30 days), a small count badge appears in the top-right corner of that tool's card — and a matching aggregate badge appears on the **Resources** link in the main nav so you see the signal from anywhere in the app. See [The Tool-Badge System](#the-tool-badge-system).
+
+### External Resources (accordion)
+
+Below the featured cards, external links live inside a **collapsed accordion** labeled *External Resources (18)*. Tap to expand. When open, the external links are grouped into four categories:
+
+- **NALC** — NALC website, JCAM, National Agreement, CCA resources, Retirement, Health Benefits, The Postal Record, News
+- **NRLCA** — NRLCA website, 2024–2027 National Agreement, Stewards' Quick Reference, magazine
+- **Mail Preferences** — ULINE catalog opt-out, DMAchoice, DirectMail
+- **Safety & Reference** — USPS Expanded Vehicle Safety Check and related
+
+Every external link opens in a new tab. mCORE is independent and not affiliated with USPS, NALC, NRLCA, or any other entity — always verify with official sources.
 
 ---
 
@@ -108,16 +142,32 @@ Customize the appearance of any carrier color:
 
 The Route Forward Manager is a complete digital tool for tracking USPS mail forwarding stickers (PS Form 3982). Instead of flipping through a binder of pink cards, carriers can search, filter, and manage all their forwards from their phone or computer.
 
+**Assurance pitch:** The Forward Manager is designed to make sure **no sticker silently expires on your route.** The dashboard leads with an assurance signal you can glance at in under a second, and an aggregate badge surfaces expiring items anywhere in the app via the Resources nav link.
+
 **All data stays on your device** — no server, no login, no cloud, no tracking.
 
-### Dashboard
+### Dashboard — Expiring Soon Assurance
 
-The Dashboard tab provides an at-a-glance overview:
+The Dashboard tab opens with a single headline card that tells you immediately whether anything needs attention on your route. The card's left border and heading color change state based on what it finds:
 
-- **Expiring Soon** — Forwards expiring within 90 days, sorted by urgency. Yellow = expiring within 30 days.
-- **Latest Entries** — The most recently added forwards with quick-edit links.
-- **Active by Stop** — Badge counts showing how many active forwards are at each CBU stop. Click a badge to jump to that stop's forwards.
-- **Quick Add** — A streamlined form to add a new forward with just the essentials (name, type, address, stop, ext code, start date).
+| State | Border | Meaning |
+|---|---|---|
+| **Clear** | Green | No forwards expire within 30 days. You're good. |
+| **Warn** | Amber | At least one forward expires within 8–30 days. |
+| **Urgent** | Red | At least one forward is expired or expires within 7 days. |
+
+Below the headline, the card lists up to 15 upcoming expiries, each with a day count:
+- **Red** — expired (shown as "Nd past") or expiring within 7 days
+- **Yellow** — expiring within 8–30 days
+- **No color** — expiring within 31–90 days (informational lookahead)
+
+Forwards that don't have an explicit expiration date are assumed to be one year from the start date (marked with a subtle "est" tag).
+
+Below the headline card, the Dashboard also shows:
+
+- **Latest Entries** — The most recently added forwards with quick-edit links
+- **Active by Stop** — Badge counts showing how many active forwards are at each CBU stop; click a badge to jump to that stop's filtered view
+- **Quick Add** — A streamlined form to add a new forward with just the essentials (name, type, address, stop, ext code, start date)
 
 ### Managing Forwards
 
@@ -126,7 +176,7 @@ The **Forwards** tab displays all forwards grouped by CBU stop number, with:
 - **Search** — Filter by name, address, ext code, or any field.
 - **Stop Filter** — View a single CBU stop at a time.
 - **Status Filter** — Show All, Active only, or Inactive only.
-- **Color-coded expiry** — Red = expired, Yellow = expiring within 30 days.
+- **Color-coded expiry** — Red = expired or within 7 days, Yellow = within 30 days.
 - **Edit** — Click any forward's edit button to modify its details, mark it inactive, or delete it.
 
 #### Fields Tracked
@@ -181,13 +231,14 @@ A digital reference tool that mirrors the layout of PS Form 3971 (Request for or
 
 > This is a reference tool only — not an official USPS document. Always verify with official sources.
 
-### Time Conversion Table
+### PS Form 1260 — LIVE Time Conversion Table
 
-A comprehensive reference for USPS time formats:
+The chart from the back of **PS Form 1260 (Non-Electronic Clock Rings)** — the card carriers already know — reproduced digitally and made live.
 
-- **Minutes to Hundredths** — Full 0–59 minute conversion table.
-- **Ordinary to 24-Hour Time** — AM/PM to military time conversion.
-- **Live Tracking** — The current hour and minute are highlighted in real-time, so you can glance at the screen and instantly see the correct hundredths conversion.
+- **Minutes to Hundredths** — Full 0–59 minute conversion table
+- **Ordinary to 24-Hour Time** — AM/PM to military time conversion
+- **Live Tracking** — The current hour and minute are highlighted automatically, so you can glance at the screen and instantly see the correct hundredths conversion for the current moment
+- **Same chart, same layout** — Familiar to any carrier who has ever filled out a manual clock ring
 
 ### Mail Management Guide
 
@@ -206,82 +257,6 @@ A continuous, scrollable table of every pay period with start date, end date, an
 - Click **Today** to scroll to and flash-highlight the current period.
 - Use the year navigation arrows to browse past and future years indefinitely.
 
-### Acronyms & Resources
+### Acronyms Database
 
-- **Acronyms Database** — A searchable, sortable table of 800+ postal acronyms, union terminology, endorsements, and form numbers. Search filters in real-time as you type.
-- **Resources** — A curated list of safe, direct links to official postal resources, union portals (NALC, NRLCA), and internal app tools.
-
----
-
-## Technical Details & Architecture
-
-### v2.0 Modular Architecture
-
-As of v2.0, mCORE uses a modular ES6 architecture. The application is split into focused modules with no build step required — native browser ES modules handle everything.
-
-| Module | Purpose |
-|--------|---------|
-| `js/app.js` | Entry point — router, initialization, service worker |
-| `js/core.js` | Constants, carrier color config, reference dates, shared utilities |
-| `js/theme.js` | Light/dark theme, custom color management |
-| `js/postal-calc.js` | Postal scheduling math, pay periods, time conversion |
-| `js/calendar.js` | Calendar rendering, events, display options |
-| `js/pay-periods.js` | Pay periods page |
-| `js/form3971.js` | PS Form 3971 leave request tool |
-| `js/forward-manager.js` | Route Forward Manager |
-| `js/pages.js` | Landing, disclaimer, resources, acronyms, mail management, time table |
-
-### Tech Stack
-
-- **HTML5, CSS3, JavaScript (ES6+)** — No frameworks, no build tools, no npm dependencies.
-- **ES Modules** — Native `import`/`export` with `<script type="module">` — no bundler needed.
-- **JSON** — Lightweight data storage for events, acronyms, resources, and configuration.
-- **Service Worker** — Cache-first strategy ensures instant loading and full offline functionality.
-- **Local Storage** — All user data (preferences, schedules, forwards) persists in the browser.
-- **PWA** — Installable on mobile and desktop with full offline support.
-
-### File Structure
-
-```
-mcore/
-├── index.html              Single-page entry point
-├── manifest.json           PWA manifest
-├── service-worker.js       Offline caching
-├── favicon.ico
-├── css/
-│   └── style.css           All styles, themes, responsive design
-├── js/
-│   ├── app.js              Router & initialization
-│   ├── core.js             Constants & utilities
-│   ├── theme.js            Theme management
-│   ├── postal-calc.js      Postal math & scheduling
-│   ├── calendar.js         Calendar system
-│   ├── pay-periods.js      Pay period page
-│   ├── form3971.js         Leave request tool
-│   ├── forward-manager.js  Route Forward Manager
-│   └── pages.js            Static pages & time table
-├── data/
-│   ├── app-config.json     Version & cache config
-│   ├── events.json         Holidays & calendar events
-│   ├── acronyms.json       800+ USPS acronyms
-│   └── resources.json      Curated resource links
-└── icons/                  App icons, holiday/season icons
-```
-
----
-
-## Privacy & Data Storage
-
-mCORE is built on a philosophy of speed, simplicity, and absolute privacy.
-
-- **Zero Tracking** — No analytics, no cookies, no user tracking, no advertisements. Ever.
-- **Local Storage Only** — All personal data stays strictly on your device:
-  - Theme preference
-  - Carrier color selection and customizations
-  - T6 route assignments and letter schedule
-  - Event filter preferences
-  - Form 3971 saved fields (EIN, Pay Location, D/A Code)
-  - Route Forward Manager data (all forwarding records)
-- **No Server Communication** — The app never sends your data anywhere. JSON data files are fetched once and cached locally by the service worker.
-- **Service Worker Cache** — Once loaded, all assets are saved locally. The app opens instantly, even with zero cell service out on a route.
-- **Your Data, Your Responsibility** — Since everything is stored in your browser, clearing browser data will erase your settings and forwards. Use the Route Forward Manager's **Export** feature to back up regularly.
+A searchable, sortable table of **800+ postal acronyms**, union terminology, endorsements, and form numbers. Search filters in real-time as you type — A-Z 
