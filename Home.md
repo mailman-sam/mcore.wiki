@@ -8,6 +8,8 @@ This wiki serves as the complete user manual and technical guide for the applica
 
 ---
 
+**Current version: v2.0.17.** This wiki is kept current with the live app. If something here doesn't match what you see in the app, the app is right and this wiki is stale — please [open an issue](https://github.com/mailman-sam/mcore/issues).
+
 ## Table of Contents
 
 1. [Getting Started & Installation](#getting-started--installation)
@@ -19,8 +21,11 @@ This wiki serves as the complete user manual and technical guide for the applica
 4. [Route Forward Manager](#route-forward-manager)
    - [Dashboard — Expiring Soon Assurance](#dashboard--expiring-soon-assurance)
    - [Managing Forwards](#managing-forwards)
+   - [Auto-inactivate on expiry](#auto-inactivate-on-expiry)
+   - [History view per forward](#history-view-per-forward)
+   - [Renaming a CBU stop](#renaming-a-cbu-stop)
    - [Import, Export & Backup](#import-export--backup)
-   - [AI-Powered OCR Import](#ai-powered-ocr-import)
+   - [AI-Powered OCR Import (5 photo shapes)](#ai-powered-ocr-import-5-photo-shapes)
 5. [Carrier Tools & Guides](#carrier-tools--guides)
    - [PS Form 3971 — Leave Request Tool](#ps-form-3971--leave-request-tool)
    - [PS Form 1260 — LIVE Time Conversion Table](#ps-form-1260--live-time-conversion-table)
@@ -28,8 +33,9 @@ This wiki serves as the complete user manual and technical guide for the applica
    - [Pay Period Tracker](#pay-period-tracker)
    - [Acronyms Database](#acronyms-database)
 6. [The Tool-Badge System](#the-tool-badge-system)
-7. [Technical Details & Architecture](#technical-details--architecture)
-8. [Privacy & Data Storage](#privacy--data-storage)
+7. [Verifiable Privacy Mode](#verifiable-privacy-mode)
+8. [Technical Details & Architecture](#technical-details--architecture)
+9. [Privacy & Data Storage](#privacy--data-storage)
 
 ---
 
@@ -174,10 +180,50 @@ Below the headline card, the Dashboard also shows:
 The **Forwards** tab displays all forwards grouped by CBU stop number, with:
 
 - **Search** — Filter by name, address, ext code, or any field.
-- **Stop Filter** — View a single CBU stop at a time.
+- **Stop Filter** — View a single CBU stop at a time. Renamed stops show their custom name with the numeric reference in parentheses, e.g., "Allen Apts (23)".
 - **Status Filter** — Show All, Active only, or Inactive only.
 - **Color-coded expiry** — Red = expired or within 7 days, Yellow = within 30 days.
-- **Edit** — Click any forward's edit button to modify its details, mark it inactive, or delete it.
+- **Edit** — Click any forward's edit button to modify its details, mark it inactive, or delete it. Inside the edit form, expand the **History** panel to see every change ever made to that forward.
+
+### Auto-inactivate on expiry
+
+When a forward's expiration date passes, mCORE moves it to **Inactive** automatically on the next app load. The forward is tagged with `inactive_reason: 'auto-expired'` and stamped with the date so the Recently Inactive widget can label it as **"Expired"** (yellow tag) — distinct from forwards you've manually marked inactive (which show a dim "Manual" tag).
+
+This is the assurance pitch in action: you don't have to remember to clean up expired forwards. mCORE does it for you, and tells you what just rolled off your route.
+
+If you reactivate a forward whose expiration date is still in the past (by tapping **Mark Active**), mCORE warns you that the next app load will inactivate it again — so you know to extend the expiration date first.
+
+### History view per forward
+
+Open any forward in edit mode → scroll to the bottom of the form → expand the **History** panel. You'll see every change ever made to that forward, newest first:
+
+- **Created** — when the forward was first added (timestamp)
+- **Edited** — when fields changed, with a per-field diff showing the old and new values
+- **Marked inactive** / **Reactivated** — manual status changes
+- **Auto-inactivated (Expired)** — automatic inactivation on expiry
+- **Grandfathered (pre-history record)** — for forwards that existed before mCORE added the event log in v2.0.15. Their actual creation date is unknown; the migration timestamp is the earliest point we can honestly claim to know about.
+
+The History view is your audit trail. It's per-device and stays in your browser; no server, no upload.
+
+### Renaming a CBU stop
+
+CBU stop numbers are the route position (the sort key). The display *name* is a separate optional label you can set yourself. To rename a stop:
+
+1. Open the **Forwards** tab
+2. Find the group header for the stop you want to rename — e.g., "Stop 23"
+3. Tap the small pencil **✎** icon next to the header
+4. The header becomes an inline input. Type the new name (e.g., "Allen Apts", "Latigo Section", "Echo Ridge").
+5. Press **Enter** (or tap **✓**) to save. Press **Escape** (or tap **✕**) to cancel.
+6. To clear a name and revert to "Stop N", tap the pencil again, delete all the text, and save with an empty input.
+
+The custom name shows up everywhere stops are displayed:
+- The Forwards tab group header (with the numeric `(stop 23)` reference shown as a small dim suffix so you always know which physical stop it is)
+- The dashboard's **Active by Stop** badges (truncated to ~10 characters with the full name in the tooltip)
+- The stop filter dropdown (shows "Allen Apts (23)" so you have both the name and the position)
+
+**Route position is preserved.** Renaming stop 23 to "Allen Apts" doesn't move it. The numeric position (`cbu_stop`) is the immutable sort key — only the display label changes. If you have stops at positions 22, 23, and 34 with a gap, renaming any of them keeps the same gap and the same order.
+
+The **Unassigned** bucket (for forwards with no stop number) is a system bucket and isn't renameable.
 
 #### Fields Tracked
 
@@ -205,17 +251,34 @@ The **Import / Export** tab provides data management:
 
 Duplicate detection is automatic — forwards with matching Only IDs are skipped during import.
 
-### AI-Powered OCR Import
+### AI-Powered OCR Import (5 photo shapes)
 
-Instead of typing each forward manually, you can photograph your pink forwarding cards and have an AI read the stickers:
+Instead of typing each forward manually, you can photograph your forwarding paperwork and have an AI read it for you. The built-in prompt is designed to handle **any of the real-world shapes** carriers actually photograph:
 
-1. Take a clear photo of your PS Form 3982 card.
-2. Open any AI chatbot that can read images (most free versions work).
-3. Attach your photo and paste the built-in OCR prompt (available in the **Guide** tab, with a one-click copy button).
-4. Copy the JSON array the AI returns.
-5. Go to **Import / Export**, paste it, and click **Import JSON**.
+1. **A single sticker** — close-up of one label, no card
+2. **Multiple loose stickers** — several stickers laid out on a desk or page
+3. **A pink PS Form 3982 card** with stickers affixed (the most common case)
+4. **A handwritten pink card** — old-school card filled out by hand, no stickers
+5. **A mixed card** — a pink card with some stickers *and* some handwritten entries
 
-The prompt is pre-formatted to extract all sticker fields into the exact JSON structure the app expects. Duplicates are auto-skipped by Only ID.
+To use it:
+
+1. Take a clear photo of whatever you've got.
+2. Open mCORE → Forward Manager → **Guide** tab → scroll to the OCR section.
+3. Tap **Copy Prompt** to copy the entire AI prompt to your clipboard.
+4. Open any AI chatbot that can read images (most free versions work).
+5. Attach your photo and paste the prompt.
+6. Copy the JSON array the AI returns.
+7. Go to **Import / Export**, paste it into the JSON textarea, and tap **Import JSON**.
+
+The prompt instructs the AI to identify which of the 5 situations it's looking at *before* extracting, then handle each shape appropriately:
+- Handwritten dates (often MM/DD/YY) get converted to YYYY-MM-DD
+- Missing ext codes default to `[]`
+- Missing 16-digit Only IDs default to `null`
+- Crossed-out / checked-off entries are flagged as inactive
+- Anything illegible goes into the `notes` field as a "needs review" flag
+
+Duplicates are auto-skipped by Only ID, so re-running OCR on the same sticker is safe.
 
 ---
 
@@ -259,4 +322,178 @@ A continuous, scrollable table of every pay period with start date, end date, an
 
 ### Acronyms Database
 
-A searchable, sortable table of **800+ postal acronyms**, union terminology, endorsements, and form numbers. Search filters in real-time as you type — A-Z 
+A searchable, sortable table of **800+ postal acronyms**, union terminology, endorsements, and form numbers. Search filters in real-time as you type — A-Z and Z-A sort buttons sit above the table.
+
+---
+
+## The Tool-Badge System
+
+mCORE surfaces "needs your attention" signals from its tools in two places at once, so you never have to remember to check.
+
+### Where badges show up
+
+1. **On the Resources nav link** — an aggregate count across every registered tool. Click to reach the Resources page.
+2. **On the tool's featured card** — the same count painted in the top-right corner of that tool's card on the Resources page.
+
+The two badges always match for a single tool, and the nav badge sums every tool that has items needing attention.
+
+### Severity levels
+
+Each tool reports a count plus a severity level that determines the badge color:
+
+- **Red (urgent)** — at least one item is critical (e.g., an expired forward, or one expiring within 7 days). The badge pulses gently. Respects `prefers-reduced-motion` if your system has it on.
+- **Amber (warn)** — at least one item needs attention soon (e.g., forwards expiring within 8–30 days).
+- **Hidden** — no items need attention. Badge disappears.
+
+### Today's providers
+
+| Tool | What the badge counts |
+|---|---|
+| **Route Forward Manager** | Active forwards that are expired, expiring within 7 days (urgent), or expiring within 8–30 days (warn) |
+
+More tools will register badge providers over time. The system is designed so that any future tool can plug in with a single line of code and get both the nav-link aggregate and its own featured-card badge for free.
+
+---
+
+## Verifiable Privacy Mode
+
+mCORE doesn't just claim "your data stays on your device." It **proves** it.
+
+The `/#privacy` page (reachable from the **Privacy** link in the footer) shows a live audit of every network request mCORE has made in your current browser session. The page renders:
+
+- **A green banner: "All data stays on this device"** — turns red if any cross-origin request is ever detected
+- **A 4-stat grid:** Requests / Received / **Sent off-device** / **Cross-origin** — the last two are color-coded green when zero, which they always should be
+- **A "How to verify this yourself" card** that explicitly tells you *not* to trust the page and to check three independent ways:
+  1. Open your browser's DevTools → Network tab — every request mCORE makes appears there, and the URLs should match this page exactly
+  2. Read `js/privacy-audit.js` on GitHub — it's about 250 lines, the entire wrapper is auditable
+  3. Watch your phone's data usage — after the first install, mCORE running offline should use zero mobile data
+- **A "What mCORE *does* store" card** listing every localStorage key the app uses, so you know exactly what's on your device
+- **A recent requests log** — every URL the app has fetched, with byte counts, formatted in monospace. Entries from the initial page load (CSS, JS, icons that were fetched before the audit wrapper installed) are tagged `initial` so you can tell them apart from runtime fetches.
+
+### How the audit works
+
+`js/privacy-audit.js` is the **first** module imported in `js/app.js`. ES module evaluation order means it runs before any other code in the app. At module load time, it:
+
+1. Replaces `window.fetch` with a wrapper that records every call (URL, method, bytes, origin, duration, error)
+2. Seeds the audit log from `performance.getEntriesByType('resource')` so the initial page load is captured even though it happened before the wrapper installed
+3. Stores everything in a session-only ring buffer (last 150 requests)
+
+Every subsequent fetch in the app — for events.json, acronyms.json, the service worker probe, every JSON data file — flows through the wrapper and shows up in the audit. There's nothing the app can do that bypasses it, short of compromising the browser itself.
+
+**The audit is intentionally session-only.** Refreshing the page starts a fresh audit. No persistence, no cumulative state, no localStorage for the audit data itself. This matches the "live, right now" framing — you're auditing what's happening *this session*, not trusting historical claims.
+
+### Why this matters
+
+Most apps that claim "we don't sell your data" are asking you to take their word for it. mCORE's claim is structurally verifiable. Even if the page lies (which would require an attacker to compromise the source on GitHub), three external verification methods will catch it. You don't have to trust mCORE — you can check.
+
+The page is also intentionally **screenshotable**. The clean banner + zero stats + monospace request log is designed to look good in a screenshot a carrier might post to a forum or group chat as proof.
+
+---
+
+## Technical Details & Architecture
+
+### v2.0 Modular Architecture
+
+mCORE is built on a modular ES6 architecture: **13 JavaScript modules** and **5 CSS files**, all loaded natively by the browser. No bundler, no build step, no dependencies.
+
+#### JavaScript modules
+
+| Module | Purpose |
+|--------|---------|
+| `js/app.js` | Entry point — router, initialization, service worker, nav badge refresh, tool badge registration. Imports `privacy-audit.js` first so the fetch wrapper is in place before any other module runs. |
+| `js/privacy-audit.js` | Wraps `window.fetch` at module-load time to log every network request. Seeds from the Performance API to capture the initial page load. Renders the `/#privacy` audit page. **(v2.0.13)** |
+| `js/core.js` | Constants, carrier color config, reference dates, shared utilities, app config |
+| `js/theme.js` | Light/dark theme, custom carrier color management |
+| `js/postal-calc.js` | Postal scheduling math, pay periods, NALC labels, T6 cycle, time conversion. Covered by `tests.html`. |
+| `js/calendar.js` | Calendar rendering, events, display options, day-off logic |
+| `js/pay-periods.js` | Pay periods page |
+| `js/form3971.js` | PS Form 3971 leave request tool |
+| `js/forward-manager.js` | Route Forward Manager (dashboard, search, edit form with History panel, OCR import, stop rename UI). Every mutation routes through the event log. Exports `getForwardManagerBadge()`. |
+| `js/rfm-events.js` | Append-only event log primitives for the Forward Manager: append, replay, migration, history queries, formatters. Source of truth for `mcore-rfm-events`. **(v2.0.15)** |
+| `js/rfm-stops.js` | Per-user custom display names for CBU stops. Storage at `mcore-rfm-stop-names`. The numeric `cbu_stop` is the immutable route position; the name is a separate label. **(v2.0.17)** |
+| `js/tool-badges.js` | Badge registry — one-line hook for any tool that needs a "needs attention" count |
+| `js/pages.js` | Landing, disclaimer, resources (featured cards + external accordion), acronyms, mail management, time table |
+
+#### CSS modules
+
+The stylesheet is loaded as five files in deliberate cascade order:
+
+| File | Contents |
+|---|---|
+| `css/base.css` | Variables, reset, layout, typography, primitives, header, nav, lightbox, footer, shared settings-accordion, Resources nav badge, tool-badge keyframes, global media queries |
+| `css/calendar.css` | Carrier colors, calendar grid, day cells, customizer UI, T6 / letter inputs |
+| `css/forward-manager.css` | All `.rfm-*` rules + Expiring Soon headline card variants |
+| `css/form3971.css` | All `.form-3971-*` rules |
+| `css/pages.css` | Tables (acronyms, pay, time), featured tool cards + per-card badges, external resources accordion |
+
+### Tech Stack
+
+- **HTML5, CSS3, JavaScript (ES6+)** — No frameworks, no build tools, no npm dependencies.
+- **ES Modules** — Native `import`/`export` with `<script type="module">` — no bundler needed.
+- **JSON** — Lightweight data storage for events, acronyms, resources, and configuration.
+- **Service Worker** — Cache-first strategy ensures instant loading and full offline functionality.
+- **Local Storage** — All user data (preferences, schedules, forwards) persists in the browser.
+- **PWA** — Installable on mobile and desktop with full offline support.
+
+### File Structure
+
+```
+mcore/
+├── index.html              Single-page entry point (with Schema.org JSON-LD in <head>)
+├── manifest.json           PWA manifest
+├── service-worker.js       Offline caching (cache-first)
+├── sitemap.xml             Search engine surface map
+├── agents.json             Agent-discoverability manifest
+├── tests.html              Standalone postal-math test suite (63 vanilla assertions)
+├── favicon.ico
+├── css/
+│   ├── base.css            Core primitives, shared rules
+│   ├── calendar.css        Calendar feature
+│   ├── forward-manager.css Route Forward Manager feature
+│   ├── form3971.css        PS Form 3971 tool
+│   └── pages.css           Tables, featured tool cards, accordion, Privacy Audit page
+├── js/
+│   ├── app.js              Router, init, badge registration
+│   ├── privacy-audit.js    Verifiable Privacy Mode (fetch wrapper + /#privacy page)
+│   ├── core.js             Constants & utilities
+│   ├── theme.js            Theme & custom colors
+│   ├── postal-calc.js      Postal math & scheduling
+│   ├── calendar.js         Calendar system
+│   ├── pay-periods.js      Pay period page
+│   ├── form3971.js         Leave request tool
+│   ├── forward-manager.js  Route Forward Manager
+│   ├── rfm-events.js       Forward Manager event log + history primitives
+│   ├── rfm-stops.js        CBU stop display name registry
+│   ├── tool-badges.js      Tool badge registry
+│   └── pages.js            Static pages & time table
+├── data/
+│   ├── app-config.json     Version & cache config
+│   ├── events.json         Holidays & calendar events
+│   ├── acronyms.json       800+ USPS acronyms
+│   └── resources.json      Curated resource links
+└── icons/                  App icons, holiday/season icons
+```
+
+---
+
+## Privacy & Data Storage
+
+mCORE is built on a philosophy of speed, simplicity, and absolute privacy. **And as of v2.0.13, the privacy claim is verifiable, not just asserted.** Visit [`/#privacy`](https://mailman-sam.github.io/mcore/#privacy) — or click the **Privacy** link in the footer — to see a live audit.
+
+- **Zero Tracking** — No analytics, no cookies, no user tracking, no advertisements. Ever.
+- **Verifiable** — The Verifiable Privacy Mode page wraps `window.fetch` and shows a live count of every network request the app has made. Sent off-device: always 0. Cross-origin: always 0. The page also tells you how to verify the audit yourself using your browser's DevTools Network tab.
+- **Local Storage Only** — Every byte of personal data stays in your browser's local storage on this device. The keys mCORE writes:
+  - `mcore-theme` — Light or dark mode preference
+  - `mcore-selected-carrier` — Currently selected carrier color
+  - `mcore-custom-colors` — Custom HSL tweaks to carrier colors
+  - `mcore-t6-routes` — Your 5-route T6 string
+  - `mcore-letter-schedule` — Custom letter rotation
+  - `mcore-user-controls` — Calendar event filter preferences
+  - `mcore-3971-ein`, `mcore-3971-pay-loc`, `mcore-3971-da-code` — PS Form 3971 saved fields
+  - `mcore-rfm-events` — Append-only event log for the Route Forward Manager (the source of truth for your forwards data)
+  - `mcore-rfm-forwards` — Derived cache (rebuilt from the event log on every load)
+  - `mcore-rfm-stop-names` — Custom display names for CBU stops ("Allen Apts", etc.)
+  - `mcore-device-id` — Random per-device identifier used as the author of every event in the log
+- **No Server Communication** — The app never sends your data anywhere. JSON data files are fetched once and cached locally by the service worker.
+- **Service Worker Cache** — Once loaded, all assets are saved locally. The app opens instantly, even with zero cell service out on a route.
+- **Your Data, Your Responsibility** — Since everything is stored in your browser, clearing browser data will erase your settings and forwards. Use the Route Forward Manager's **Export** feature to back up regularly. The exported JSON includes the current state of every forward; it's safe to email to yourself or save to cloud storage.
