@@ -26,16 +26,21 @@ This wiki serves as the complete user manual and technical guide for the applica
    - [Renaming a CBU stop](#renaming-a-cbu-stop)
    - [Import, Export & Backup](#import-export--backup)
    - [AI-Powered OCR Import (5 photo shapes)](#ai-powered-ocr-import-5-photo-shapes)
-5. [Carrier Tools & Guides](#carrier-tools--guides)
+5. [mCORE Voice: One-Tap Notes](#mcore-voice-one-tap-notes)
+   - [Install and first run](#install-and-first-run)
+   - [Recording](#recording)
+   - [My notes, backup and restore](#my-notes-backup-and-restore)
+   - [Using it safely and lawfully](#using-it-safely-and-lawfully)
+6. [Carrier Tools & Guides](#carrier-tools--guides)
    - [PS Form 3971 — Leave Request Tool](#ps-form-3971--leave-request-tool)
    - [PS Form 1260 — LIVE Time Conversion Table](#ps-form-1260--live-time-conversion-table)
    - [Mail Management Guide](#mail-management-guide)
    - [Pay Period Tracker](#pay-period-tracker)
    - [Acronyms Database](#acronyms-database)
-6. [The Tool-Badge System](#the-tool-badge-system)
-7. [Verifiable Privacy Mode](#verifiable-privacy-mode)
-8. [Technical Details & Architecture](#technical-details--architecture)
-9. [Privacy & Data Storage](#privacy--data-storage)
+7. [The Tool-Badge System](#the-tool-badge-system)
+8. [Verifiable Privacy Mode](#verifiable-privacy-mode)
+9. [Technical Details & Architecture](#technical-details--architecture)
+10. [Privacy & Data Storage](#privacy--data-storage)
 
 ---
 
@@ -81,7 +86,7 @@ The Resources page is the main hub for every tool mCORE ships with. It's organiz
 
 ### mCORE Tools (featured)
 
-At the top of the Resources page, four **featured tool cards** sit in a responsive 2×2 grid (single column on mobile). Each card is a full-area link — tap anywhere on it to open the tool.
+At the top of the Resources page, a full-width **mCORE Voice** card (see [mCORE Voice](#mcore-voice-one-tap-notes)) sits above four **featured tool cards** in a responsive 2×2 grid (single column on mobile). Each card is a full-area link — tap anywhere on it to open the tool.
 
 | Card | What it does |
 |---|---|
@@ -279,6 +284,45 @@ The prompt instructs the AI to identify which of the 5 situations it's looking a
 - Anything illegible goes into the `notes` field as a "needs review" flag
 
 Duplicates are auto-skipped by Only ID, so re-running OCR on the same sticker is safe.
+
+---
+
+## mCORE Voice: One-Tap Notes
+
+mCORE Voice is a voice recorder built for the route. It installs as its **own home-screen icon**, separate from mCORE. Tap the icon and it is already recording. Tap **STOP** and the note is saved with the time from your phone's clock and your location. Use it to capture a delay, an instruction or a route condition the moment it happens, in your own words.
+
+### Install and first run
+
+1. In mCORE, open **Resources** and tap the **mCORE Voice** card, or go straight to `https://mailman-sam.github.io/mcore/voice/`.
+2. Read the first screen and tap **I understand. Allow microphone and location**. Your phone asks once for each.
+3. Add it to your home screen. Android Chrome: menu, then **Add to Home screen** or **Install app**. iPhone Safari: Share, then **Add to Home Screen**. A red microphone icon appears.
+
+### Recording
+
+- **Tap the icon: recording starts.** A large STOP button, a timer and a sound-level bar fill the screen. The screen stays on while recording.
+- **Tap STOP: it's saved.** No naming, no second step.
+- **Already open?** Tapping the icon again (Android) starts a new recording. Long-press the icon for **Record** or **My notes**.
+- **Location** is read once when you start and once when you stop. There is no tracking between recordings.
+- **Nothing is lost.** Audio is saved every second. If the battery dies or the app is closed mid-recording, the note is rebuilt the next time you open Voice and marked "Recovered after the app closed".
+- Recordings stop on their own after **10 minutes**. In Settings you can turn on **auto-stop after 8 seconds of silence**, or turn off auto-start.
+- **iPhone:** iOS may ask for the microphone again when the app opens, and it cannot relaunch an already-open web app from its icon. On iPhone you may see a **Tap to record** button instead of instant recording.
+
+### My notes, backup and restore
+
+- **My notes** groups recordings by day. Each day is a collapsed section showing how many notes and the total time; today starts open. Inside a day, notes run oldest to newest with play, download, map and delete.
+- **Back up to Google Drive** packs every note and its audio into one backup file and opens your phone's share menu. Pick **Drive**, then Save (email and Files work too). There is no Google sign-in: your phone's own Drive app does the upload. My notes shows when you last backed up.
+- **Share this day** sends that day's recordings as ordinary audio files plus a short summary of times, lengths and locations.
+- **Restore from a backup** (Settings) brings notes back from a backup file, on the same phone or a new one. Notes already on the phone are skipped.
+- Browsers can clear website storage when a phone runs low on space, and a deleted app takes its notes with it. **Back up regularly.**
+
+### Using it safely and lawfully
+
+- **Only while parked.**
+- **Your own notes only.** Do not record other people's conversations without their knowledge. Check your facility's rules on recording.
+- **No customer names or tracking numbers.** Say the address or the stop instead.
+- mCORE is independent and not affiliated with USPS or any union. This is not legal advice.
+
+**Privacy.** Audio, times and locations are stored in this browser's IndexedDB on your phone and nowhere else. Voice has its own strict Content-Security-Policy that blocks network requests to anywhere but mCORE itself, so recordings cannot be sent off the phone by the app. The only way a note leaves the phone is when you share or download it.
 
 ---
 
@@ -491,6 +535,7 @@ mCORE is built on a philosophy of speed, simplicity, and absolute privacy. **And
   - `mcore-user-controls` — Calendar event filter preferences
   - `mcore-3971-ein`, `mcore-3971-pay-loc`, `mcore-3971-da-code` — PS Form 3971 saved fields
   - `mcore-rfm-events` — Append-only event log for the Route Forward Manager (the source of truth for your forwards data)
+- **mCORE Voice storage:** Voice keeps its recordings in the browser's IndexedDB database `mcore-voice` (stores: notes, chunks, settings), on this device only. It uses the microphone only while recording and reads location only at the start and end of a recording.
   - `mcore-rfm-forwards` — Derived cache (rebuilt from the event log on every load)
   - `mcore-rfm-stop-names` — Custom display names for CBU stops ("Allen Apts", etc.)
   - `mcore-device-id` — Random per-device identifier used as the author of every event in the log
