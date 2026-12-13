@@ -8,7 +8,7 @@ This wiki serves as the complete user manual and technical guide for the applica
 
 ---
 
-**Current version: v2.0.17.** This wiki is kept current with the live app. If something here doesn't match what you see in the app, the app is right and this wiki is stale — please [open an issue](https://github.com/mailman-sam/mcore/issues).
+**Current version: v2.0.19.** This wiki is kept current with the live app. If something here doesn't match what you see in the app, the app is right and this wiki is stale — please [open an issue](https://github.com/mailman-sam/mcore/issues).
 
 ## Table of Contents
 
@@ -30,6 +30,10 @@ This wiki serves as the complete user manual and technical guide for the applica
    - [Install and first run](#install-and-first-run)
    - [Recording](#recording)
    - [My notes, backup and restore](#my-notes-backup-and-restore)
+   - [Labels and the tamper check](#labels-and-the-tamper-check)
+   - [Steward packet](#steward-packet)
+   - [Speech-to-text](#speech-to-text)
+   - [Protect my notes with a passphrase](#protect-my-notes-with-a-passphrase)
    - [Using it safely and lawfully](#using-it-safely-and-lawfully)
 6. [Carrier Tools & Guides](#carrier-tools--guides)
    - [PS Form 3971 — Leave Request Tool](#ps-form-3971--leave-request-tool)
@@ -315,6 +319,43 @@ mCORE Voice is a voice recorder built for the route. It installs as its **own ho
 - **Restore from a backup** (Settings) brings notes back from a backup file, on the same phone or a new one. Notes already on the phone are skipped.
 - Browsers can clear website storage when a phone runs low on space, and a deleted app takes its notes with it. **Back up regularly.**
 
+### Labels and the tamper check
+
+- **One-tap labels.** The Saved screen shows four chips: **Delay**, **Instruction**, **Safety** and **Route note**. Tap one and the note is labeled. On My notes, **Label** or **Change label** opens an editor where you can also type a few words.
+- **History is kept.** Changing a label does not erase the old one. The note card shows "changed 1x, earlier versions kept", and the steward packet lists the earlier versions.
+- **Tamper check.** Every save, label, transcript and delete is written to an append-only log on the phone. Each entry carries a SHA-256 fingerprint of the one before it and of the recording, so changing a recording, its time or location, or a log entry breaks the chain. The top of My notes says **Tamper check: OK** or names the entry that no longer matches.
+- **Deleting is recorded.** Deleting a note removes its audio, but the log keeps a record that it existed and was deleted.
+
+### Steward packet
+
+Open a day in My notes and tap **Steward packet (print or PDF)**. You get one page for that day: each note's time, length, location, label with its earlier versions, and transcript, plus any deletions and the tamper check result. Use the browser's Print to print it or save it as PDF. **Hide locations** removes the GPS readings from the page before you print.
+
+### Speech-to-text
+
+Voice can turn a recording into text **on the phone**. The recording is never uploaded.
+
+- **Transcribe** on a note makes a transcript. Turn on **automatic transcripts** in Settings and every new recording is transcribed when you tap STOP.
+- **Choose a model** in Settings:
+  - **Quick** (default, 32 MB): smallest and fastest. Fine for short notes in a quiet truck. Can trip on numbers and street names in noise.
+  - **Balanced**: better with numbers, street names and road noise. A bigger download, a few seconds slower.
+  - **Best**: most accurate. Biggest download and the slowest to start. Needs a phone with a strong graphics chip (WebGPU); without one its card says it is not available.
+- **Downloads.** The first transcript asks before downloading (it shows the size; use Wi-Fi if you can). Models come from Hugging Face (huggingface.co), the site that publishes them. After that the model works with no signal.
+- **Updates.** When there is signal, Voice asks Hugging Face whether a newer version of the model is out. A Transcribe tap asks before downloading it, and **Cancel** uses the one already on the phone. With no signal it always uses what is on the phone. A phone that has never downloaded a model needs signal once.
+- **Free up space.** Each model card shows how much it uses and has a **Delete** button. Transcripts you already made stay. The shared speech engine (28 MB) is removed with the last model.
+- Transcripts are machine-made and can have mistakes. The steward packet labels them "Machine transcript" and names the model that made them.
+
+### Protect my notes with a passphrase
+
+Optional and **off by default**. Settings shows what it protects and what it costs before you turn it on.
+
+- **What it protects:** recordings, locations, typed notes and transcripts are encrypted on the phone (AES-GCM). Someone who opens the app or copies its storage or a backup file without the passphrase sees only times, lengths and the label chips (Delay, Instruction, Safety, Route note), not the recordings, locations or words. Times stay readable so the app can list your notes and run the tamper check.
+- **What it costs:** if you forget the passphrase **and** lose the recovery code, the notes cannot be recovered by anyone. My notes, sharing, the steward packet and restoring ask for the passphrase. Notes lock again after 5 minutes away. It does not stop someone who watches you type the passphrase or who has your recovery code.
+- **Turning it on:** choose a passphrase of 8 characters or more and type it twice. Voice then shows a **recovery code** once (24 characters). Write it down and keep it off the phone. Existing recordings and locations are encrypted too. Typed notes and transcripts saved before you turned it on stay readable in the tamper log, because that log is never rewritten.
+- **Recording stays one tap.** Automatic transcripts still work.
+- **Forgot the passphrase?** Type the recovery code where it asks for the passphrase, then choose a new passphrase. **New recovery code** in Settings replaces the old code.
+- **Backups** made while protection is on are encrypted. Restoring one on a new phone brings the protection with it; restoring onto a phone with a different passphrase asks for the backup's passphrase or recovery code.
+- **Turning it off** asks for the passphrase or recovery code and stores everything unencrypted again.
+
 ### Using it safely and lawfully
 
 - **Only while parked.**
@@ -322,7 +363,7 @@ mCORE Voice is a voice recorder built for the route. It installs as its **own ho
 - **No customer names or tracking numbers.** Say the address or the stop instead.
 - mCORE is independent and not affiliated with USPS or any union. This is not legal advice.
 
-**Privacy.** Audio, times and locations are stored in this browser's IndexedDB on your phone and nowhere else. Voice has its own strict Content-Security-Policy that blocks network requests to anywhere but mCORE itself, so recordings cannot be sent off the phone by the app. The only way a note leaves the phone is when you share or download it.
+**Privacy.** Audio, times, locations, labels and transcripts are stored in this browser's IndexedDB on your phone and nowhere else. Voice has its own strict Content-Security-Policy that allows connections only to mCORE itself and to Hugging Face, which is used only to download speech models and check them for updates. No recording, transcript or location is ever sent. The only way a note leaves the phone is when you share or download it.
 
 ---
 
@@ -535,10 +576,10 @@ mCORE is built on a philosophy of speed, simplicity, and absolute privacy. **And
   - `mcore-user-controls` — Calendar event filter preferences
   - `mcore-3971-ein`, `mcore-3971-pay-loc`, `mcore-3971-da-code` — PS Form 3971 saved fields
   - `mcore-rfm-events` — Append-only event log for the Route Forward Manager (the source of truth for your forwards data)
-- **mCORE Voice storage:** Voice keeps its recordings in the browser's IndexedDB database `mcore-voice` (stores: notes, chunks, settings), on this device only. It uses the microphone only while recording and reads location only at the start and end of a recording.
   - `mcore-rfm-forwards` — Derived cache (rebuilt from the event log on every load)
   - `mcore-rfm-stop-names` — Custom display names for CBU stops ("Allen Apts", etc.)
   - `mcore-device-id` — Random per-device identifier used as the author of every event in the log
+- **mCORE Voice storage:** Voice keeps its recordings in the browser's IndexedDB database `mcore-voice` (stores: notes, chunks, settings, log), on this device only. Downloaded speech models are kept in the browser cache `voice-stt-1`. It uses the microphone only while recording and reads location only at the start and end of a recording.
 - **No Server Communication** — The app never sends your data anywhere. JSON data files are fetched once and cached locally by the service worker.
 - **Service Worker Cache** — Once loaded, all assets are saved locally. The app opens instantly, even with zero cell service out on a route.
 - **Your Data, Your Responsibility** — Since everything is stored in your browser, clearing browser data will erase your settings and forwards. Use the Route Forward Manager's **Export** feature to back up regularly. The exported JSON includes the current state of every forward; it's safe to email to yourself or save to cloud storage.
